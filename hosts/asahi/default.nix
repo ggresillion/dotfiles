@@ -1,20 +1,24 @@
 # 14" M3 MacBook Pro (J504) on nixos-aurora.
 #
 # Temporary workarounds, each to remove once its fix is upstream (status as
-# of 2026-11-18):
+# of 2026-11-26):
 #
-# 1. aurora-pr.nix: kernel aurora-silicon/linux#2147 and aura#290, the J504
-#    display and GPU support. Without them the Mac boots on simpledrm.
-#    Remove when both are merged and the channel-testing pins carry them:
-#    import inputs.aurora directly again (see the let block below).
-# 2. The aura#233 overlay below: without it aura (from #290) boot-loops every
-#    M3 (aura#231). Remove when aura#233 is merged and pinned, or when the
-#    patch stops applying (it is then upstream).
+# 1. aurora-pr.nix: kernel aurora-silicon/linux main (#3114, merged) and
+#    aura#290, the J504 display and GPU support. Without them the Mac boots
+#    on simpledrm. Remove when #290 is merged and the channel-testing pins
+#    carry both: import inputs.aurora directly again (see the let block below).
+# 2. configuration.nix, m1n1ExtraOptions: aura#290 leaves the J504 GPU off by
+#    default because its power model is a stand-in worked out on the J613
+#    (M3 Air), not measured on the J504; these lines opt in to the same model
+#    the J504 used before. Once aura#369 is pinned, adding
+#    chosen.asahi,t8122-gpu-fuse-leakage=1 takes the leakage from this die's
+#    fuse. Remove when aura reads the J504's power inputs from the machine and
+#    turns its GPU on by default.
 # 3. configuration.nix, j504-swap-timestamps: 120 Hz instead of 60 fps on the
-#    internal panel. Remove when the J504 record in
-#    drivers/gpu/drm/apple/iomfb_v14_7.c sets swap_timestamps upstream
-#    (aurora-silicon/linux#1632 covers the other M3s, not the J504); the
-#    patch then fails to apply.
+#    internal panel. Remove when aurora-silicon/linux#2805 is in the pinned
+#    kernel: it stamps swaps from the record's .promotion bit (set on the
+#    J504) and drops the swap_timestamps field, so the patch then fails to
+#    apply.
 # 4. configuration.nix, t8122-pstate-cap-5 (experiment, 2026-11-18): Aurora
 #    caps the M3 GPU at state 2 (618 MHz) of 8 pending power-management
 #    validation; this makes the driver's highest admitted state, 5
@@ -58,20 +62,6 @@ in
   nixpkgs.overlays = [
     upstream.inputs.apple-silicon.overlays.default
     (import "${aurora}/overlay.nix")
-    # Workaround 2: aura#233 on top of aura#290. aura main (#217, in #290)
-    # has the boot core write its own RVBAR, which takes an SError on every
-    # M3 and reboots right after the Aurora logo (aura#231).
-    # Remove when aura#233 is merged and in the pinned aura.
-    (final: prev: {
-      m1n1 = prev.m1n1.overrideAttrs (old: {
-        patches = (old.patches or [ ]) ++ [
-          (final.fetchpatch {
-            url = "https://github.com/aurora-silicon/aura/commit/a00ef17ecf26c89bcf1f644e1af7a943075ca95d.patch";
-            hash = "sha256-k5orBloHZwiO9N+hk7dhF5xt+dWXJP1hO3/TKAWpFWQ=";
-          })
-        ];
-      });
-    })
   ];
 
   # Hardware stack only: niri and the dux greeter stay the desktop.

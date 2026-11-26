@@ -9,12 +9,18 @@
 
   hardware.asahi.enable = true;
 
+  # Workaround 2 (see default.nix): aura config lines, appended to Stage 2.
+  # The GPU line alone has no power model, so both are needed.
+  boot.m1n1ExtraOptions = ''
+    chosen.asahi,t8122-gpu=1
+    chosen.asahi,t8122-gpu-power-standin=1'';
+
   # Workaround 3 (see default.nix): the J504 panel runs at 120 Hz but its
   # swaps go out unstamped, which the 14.7 DCP firmware completes at 60 fps.
-  # aurora-silicon/linux#1632 stamps the other 120 Hz M3 panels; the J504
-  # record (linux#2147) missed it.
-  # Remove when upstream's J504 record sets swap_timestamps (the patch then
-  # fails to apply); drop this whole boot.kernelPackages override with it.
+  # aurora-silicon/linux#2805 stamps every ProMotion panel, the J504 included.
+  # Remove when it is in the pinned kernel (the patch then fails to apply);
+  # drop this whole boot.kernelPackages override with it, unless workaround 4
+  # still needs it.
   # Passed to the Asahi kernel directly: through boot.kernelPatches it would
   # be applied twice (nixos-apple-silicon forwards them and NixOS adds them).
   boot.kernelPackages = lib.mkForce (
