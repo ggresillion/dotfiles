@@ -3,7 +3,7 @@
 
 def --wrapped claude [...args] {
     if $nu.os-info.name == "macos" {
-        ^caffeinate -di ^claude ...$args
+        ^caffeinate -di claude ...$args
     } else {
         ^claude ...$args
     }
