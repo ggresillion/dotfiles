@@ -1,15 +1,17 @@
 # nixos-aurora with J504 (14" M3 MacBook Pro) display and GPU support, until
 # it reaches channel-testing:
 #   kernel: aurora-silicon/linux main, which has the J504 since #3114
-#           (e8d93e48, takes over #2147)
-#   aura:   aurora-silicon/aura#290 head, rebased on main, so it carries the
-#           M3 RVBAR boot-loop fix (aura#312, for aura#231).
+#           (e8d93e48, takes over #2147) and the aurora.* M3 parameter
+#           names since #3513 (5830dc4b)
+#   aura:   aurora-silicon/aura#604 head (supersedes #290), on main, so it
+#           carries the M3 RVBAR boot-loop fix (aura#312, for aura#231) and
+#           the T8122 leakage fuse read (aura#369).
 # Everything else (Mesa, firmware, services) stays on Aurora's pins and cache;
 # only the kernel and aura build locally.
 #
-# Workaround 1 (see default.nix). Remove when aura#290 is merged and
-# inputs.aurora's sources.json pins a kernel containing e8d93e48 and an aura
-# containing #290: delete this file and import inputs.aurora directly in
+# Workaround 1 (see default.nix). Remove when aura#604 is merged and
+# inputs.aurora's sources.json pins a kernel containing 5830dc4b and an aura
+# containing #604: delete this file and import inputs.aurora directly in
 # default.nix. That
 # also drops the extra kernel options below (only needed because the PR
 # kernel is newer than Aurora's vendored config snapshot) and lets the kernel
@@ -18,15 +20,15 @@
 
 let
   kernel = {
-    commit = "b48ebb9e065a180ff36332c1959350721487eeed";
+    commit = "42169a04154695428ae092e981bf88c936c7fe2c";
     version = "7.3.0";
-    sha256 = "345506bce34c6cd1d87045e4f7675e9ce47fcaba41294d9ae81e8ec9c8839f40";
-    nix_hash = "sha256-NFUGvONMbNHYcEXk92denOR/yrpBKU2a6B6OyciDn0A=";
+    sha256 = "908053361f629bea56275e086e9deb78e5bc1a41c0a196fed4da5cb634c57b34";
+    nix_hash = "sha256-kIBTNh9im+pWJ14Ibp3reOW8GkHAoZb+1NpctjTFezQ=";
   };
   aura = {
-    commit = "20aff507252a550e1f2acee579106be190acf2c6";
-    sha256 = "108aa1e9f3964005c4b9ea3a15bf610803210cf08669961aebe893398492d32a";
-    nix_hash = "sha256-EIqh6fOWQAXEueo6Fb9hCAMhDPCGaZYa6+iTOYSS0yo=";
+    commit = "d486f9593e0efa005d79b8cc05fa6d87fb05db52";
+    sha256 = "39a708c727f564aa87040eb28ffa7d179825bda29c88f4835db4786edd450952";
+    nix_hash = "sha256-OacIxyf1ZKqHBA6yj/p9F5glvaKciPSDXbR4bt1FCVI=";
   };
   auraSrc = pkgs.fetchurl {
     name = "aura-${aura.commit}.tar.gz";
