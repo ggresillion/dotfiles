@@ -53,10 +53,6 @@
       "rev": "c91aa77121162d8ff554b18a487a3f60677447f2",
       "src": "https://github.com/giusgad/hologram.nvim"
     },
-    "kulala.nvim": {
-      "rev": "69250f64e60f75c010feac413576acbd9ffa4ec8",
-      "src": "https://github.com/mistweaverco/kulala.nvim"
-    },
     "let-it-snow.nvim": {
       "rev": "15ad478c8f903f8c2addad08fed1d8429bc01bde",
       "src": "https://github.com/marcussimonsen/let-it-snow.nvim"
