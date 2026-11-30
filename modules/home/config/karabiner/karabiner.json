@@ -4,6 +4,35 @@
             "complex_modifications": {
                 "rules": [
                     {
+                        "description": "Built-in ISO keyboard with US keycaps: top-left key types ` ~, key next to left shift types < >",
+                        "manipulators": [
+                            {
+                                "conditions": [{ "type": "device_if", "identifiers": [{ "is_built_in_keyboard": true }] }],
+                                "from": {
+                                    "key_code": "non_us_backslash",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [{ "key_code": "grave_accent_and_tilde" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "type": "device_if", "identifiers": [{ "is_built_in_keyboard": true }] }],
+                                "from": {
+                                    "key_code": "grave_accent_and_tilde",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "to": [{ "key_code": "period", "modifiers": ["shift"] }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "type": "device_if", "identifiers": [{ "is_built_in_keyboard": true }] }],
+                                "from": { "key_code": "grave_accent_and_tilde" },
+                                "to": [{ "key_code": "comma", "modifiers": ["shift"] }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "Cmd+Q closes window (like Shift+Cmd+W) instead of quitting the app",
                         "manipulators": [
                             {
