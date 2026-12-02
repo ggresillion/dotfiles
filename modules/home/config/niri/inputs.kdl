@@ -9,29 +9,7 @@ input {
         numlock
     }
 
-    // macOS-like: acceleration (flat suits mice, not touchpads), content
-    // follows the fingers, two-finger right click, and the touchpad ignores
-    // touches while typing or while the trackpoint is in use.
-    touchpad {
-        accel-profile "adaptive"
-        accel-speed 0.2
-        natural-scroll
-        scroll-method "two-finger"
-        scroll-factor 0.3
-        click-method "clickfinger"
-        dwt
-        dwtp
-    }
-
-    mouse {
-        accel-speed 0
-        accel-profile "flat"
-    }
-
-    trackpoint {
-        accel-speed 0
-        accel-profile "flat"
-    }
-
+    // Touchpad/mouse/trackpoint are managed by the DMS Settings app instead
+    // (see dms/input.kdl, included by shell.kdl).
     warp-mouse-to-focus
 }

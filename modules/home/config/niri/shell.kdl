@@ -4,6 +4,9 @@
 // Colors, written by `dms setup colors`.
 include optional=true "dms/colors.kdl"
 
+// Mouse & touchpad settings, written by the DMS Settings app.
+include optional=true "dms/input.kdl"
+
 binds {
     Mod+S { spawn "dms" "ipc" "call" "control-center" "toggle"; }
     Mod+Comma { spawn "dms" "ipc" "call" "settings" "toggle"; }

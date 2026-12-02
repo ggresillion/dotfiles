@@ -293,5 +293,6 @@
   "audioShowStreamDevices": false,
   "terminalPalette": "default",
   "matugenSourceMode": "dominant",
-  "osdAlwaysShowValue": false
+  "osdAlwaysShowValue": false,
+  "touchpadAccelSpeed": 0
 }
