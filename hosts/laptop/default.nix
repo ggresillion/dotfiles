@@ -8,5 +8,7 @@
     ./hardware.nix
     ./disko.nix
     ./configuration.nix
+    ./appimage.nix
+    ./gaming.nix
   ];
 }
