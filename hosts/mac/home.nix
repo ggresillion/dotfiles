@@ -22,9 +22,9 @@
   xdg.configFile."omniwm/settings.toml".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/modules/home/config/omniwm/settings.toml";
 
-  # Karabiner-Elements config
+  # Karabiner-Elements config, symlinked out of the store so Karabiner can write to it
   xdg.configFile."karabiner/karabiner.json".source =
-    ../../modules/home/config/karabiner/karabiner.json;
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/modules/home/config/karabiner/karabiner.json";
 
   # Remove stale symlink left by older home-manager before copyApps creates real dir
   home.activation.removeHomeManagerAppsLink = lib.hm.dag.entryBefore [ "copyApps" ] ''
