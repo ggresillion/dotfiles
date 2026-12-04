@@ -23,5 +23,6 @@
     file
     deezer-tui
     websocat
+    faugus-launcher
   ];
 }
