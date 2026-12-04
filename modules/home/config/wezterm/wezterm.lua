@@ -53,12 +53,8 @@ local config = {
 
 
 -- niri (Linux): no client-side decorations, so niri draws the frame and the
--- window stays resizable. WezTerm on Wayland reverts to its 80x24 grid once
--- the output scale arrives and keeps that height in niri's tiled state;
--- grow each new window to the column's full height once.
-local niri = wezterm.target_triple:find("linux") and os.getenv("NIRI_SOCKET")
-local niri_sized = {}
-if niri then
+-- window stays resizable.
+if wezterm.target_triple:find("linux") and os.getenv("NIRI_SOCKET") then
 	config.window_decorations = "NONE"
 end
 
@@ -66,18 +62,6 @@ wezterm.on("window-focus-changed", function(window)
 	window:set_config_overrides({
 		window_background_opacity = window:is_focused() and 0.8 or 0.5,
 	})
-	local id = window:window_id()
-	if niri and window:is_focused() and not niri_sized[id] then
-		niri_sized[id] = true
-		-- Once WezTerm has shrunk itself (the output scale arrives late). niri
-		-- ignores "100%" on a window already at its full (auto) height, so
-		-- change the height, then reset it to auto: niri resends the full size.
-		wezterm.time.call_after(0.05, function()
-			wezterm.background_child_process({
-				"sh", "-c", "niri msg action set-window-height 99% && niri msg action reset-window-height",
-			})
-		end)
-	end
 end)
 
 local scheme = shell_scheme()

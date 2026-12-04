@@ -1,5 +1,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+add_newline = false
+
 format = """
 [](fg:os)\
 $os\
@@ -37,6 +39,7 @@ text = "0"
 [os]
 disabled = false
 style = "bg:os fg:text"
+format = "[ $symbol]($style)"
 [os.symbols]
 Windows = ""
 Ubuntu = "󰕈"

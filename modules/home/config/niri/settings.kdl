@@ -7,3 +7,10 @@ prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 spawn-at-startup "udiskie" "--tray" "--notify"
+
+// Disable the top-left hot corner that opens the overview.
+gestures {
+    hot-corners {
+        off
+    }
+}
