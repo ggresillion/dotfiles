@@ -147,6 +147,7 @@
 
       # Productivity
       "raycast"
+      "todoist"
 
       # Window management
       "omniwm"
