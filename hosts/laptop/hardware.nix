@@ -14,7 +14,9 @@
 
   hardware.nvidia = {
     modesetting.enable = true;
-    open = true;
+    # Proprietary module: the open one (620.73.04) wedged on GPU VA-space
+    # mapping errors (gpu_vaspace.c _gvaspaceMappingInsert) mid-game.
+    open = false;
     powerManagement.enable = true;
     prime = {
       offload.enable = true;
