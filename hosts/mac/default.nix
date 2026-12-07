@@ -153,7 +153,7 @@
 
       # System utils
       "stats"
-      "unnaturalscrollwheels"
+      "linearmouse"
       "karabiner-elements"
 
       # Media
