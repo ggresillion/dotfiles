@@ -1,26 +1,21 @@
 # 14" M3 MacBook Pro (J504) on nixos-aurora.
 #
 # Temporary workarounds, each to remove once its fix is upstream (status as
-# of 2026-11-30):
+# of 2026-12-07):
 #
-# 1. aurora-pr.nix: kernel aurora-silicon/linux main (#3114, #3513, merged)
-#    and aura#604 (supersedes #290), the J504 display and GPU support.
-#    Without them the Mac boots on simpledrm. Remove when #604 is merged and
-#    the channel-testing pins carry both: import inputs.aurora directly again
-#    (see the let block below).
-# 2. configuration.nix, m1n1ExtraOptions: aura#604 leaves the J504 GPU off by
+# 1. configuration.nix, m1n1ExtraOptions: aura#604 leaves the J504 GPU off by
 #    default because its power model is a stand-in worked out on the J613
 #    (M3 Air), not measured on the J504; these lines opt in to the same model
 #    the J504 used before, with the leakage read from this die's fuse
 #    (aura#369; the stand-in is kept when the fuse gives nothing). Remove when
 #    aura reads the J504's power inputs from the machine and turns its GPU on
 #    by default.
-# 3. configuration.nix, j504-swap-timestamps: 120 Hz instead of 60 fps on the
+# 2. configuration.nix, j504-swap-timestamps: 120 Hz instead of 60 fps on the
 #    internal panel. Remove when aurora-silicon/linux#2805 is in the pinned
 #    kernel: it stamps swaps from the record's .promotion bit (set on the
 #    J504) and drops the swap_timestamps field, so the patch then fails to
 #    apply.
-# 4. configuration.nix, aurora.t8122_pstate_cap=5 (experiment, 2026-11-18):
+# 3. configuration.nix, aurora.t8122_pstate_cap=5 (experiment, 2026-11-18):
 #    Aurora caps the M3 GPU at state 2 (618 MHz) of 8 pending power-management
 #    validation; this raises it to the driver's highest admitted state, 5
 #    (1056 MHz). The option is named aurora.* since linux#3513 (the old
@@ -39,11 +34,6 @@
 
 let
   upstream = inputs.aurora;
-  # Aurora with the J504 kernel and aura PRs (see aurora-pr.nix).
-  aurora = import ./aurora-pr.nix {
-    pkgs = upstream.inputs.nixpkgs.legacyPackages.aarch64-linux;
-    src = upstream;
-  };
 in
 {
   imports = [
@@ -54,13 +44,13 @@ in
     # Aurora: M3 (J504) GPU and display, on its own nixpkgs and
     # nixos-apple-silicon pins so its binary cache applies.
     upstream.inputs.apple-silicon.nixosModules.default
-    "${aurora}/modules/aurora.nix"
-    "${aurora}/modules/installed.nix"
+    "${upstream}/modules/aurora.nix"
+    "${upstream}/modules/installed.nix"
   ];
 
   nixpkgs.overlays = [
     upstream.inputs.apple-silicon.overlays.default
-    (import "${aurora}/overlay.nix")
+    (import "${upstream}/overlay.nix")
   ];
 
   # Hardware stack only: niri and the dux greeter stay the desktop.
