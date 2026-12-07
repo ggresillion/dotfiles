@@ -47,7 +47,9 @@
     "namedPlaylists": {
       "Default": []
     },
-    "monitorScenes": {},
+    "monitorScenes": {
+      "DP-1": "3701739398"
+    },
     "activeType": "scene",
     "generateStaticWallpaper": true
   },

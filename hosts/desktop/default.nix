@@ -16,5 +16,6 @@
     ./vr.nix
     ./appimage.nix
     ./services.nix
+    ./media.nix
   ];
 }

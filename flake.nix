@@ -125,7 +125,12 @@
       overlays.default = import ./pkgs;
 
       packages.${system} = {
-        inherit (pkgs) openrgb-git deezer-tui xrizer-git;
+        inherit (pkgs)
+          openrgb-git
+          deezer-tui
+          deezer-downloader
+          xrizer-git
+          ;
       };
 
       formatter.${system} = pkgs.nixfmt-tree;

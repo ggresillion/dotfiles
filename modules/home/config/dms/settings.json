@@ -107,10 +107,6 @@
           "clockCompactMode": false,
           "clockDateOrder": "dateFirst",
           "clockNotificationBadge": false
-        },
-        {
-          "id": "vpn",
-          "enabled": true
         }
       ],
       "spacing": 4,
@@ -294,5 +290,6 @@
   "terminalPalette": "default",
   "matugenSourceMode": "dominant",
   "osdAlwaysShowValue": false,
-  "touchpadAccelSpeed": 0
+  "touchpadAccelSpeed": 0,
+  "desktopWidgetInstances": []
 }
