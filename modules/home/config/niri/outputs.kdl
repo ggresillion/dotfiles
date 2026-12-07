@@ -1,3 +1,8 @@
 output "DP-1" {
     variable-refresh-rate
+    // 32:9 ultrawide: open new windows at a third of the width instead of
+    // the global 0.5 default from layout.kdl.
+    layout {
+        default-column-width { proportion 0.33333; }
+    }
 }

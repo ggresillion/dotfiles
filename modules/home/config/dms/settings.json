@@ -291,5 +291,8 @@
   "matugenSourceMode": "dominant",
   "osdAlwaysShowValue": false,
   "touchpadAccelSpeed": 0,
-  "desktopWidgetInstances": []
+  "desktopWidgetInstances": [],
+  "mouseAccelSpeed": 0,
+  "mouseLeftHanded": false,
+  "mouseAccelProfile": "flat"
 }
