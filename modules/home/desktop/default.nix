@@ -63,6 +63,11 @@ in
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/modules/home/config/dms";
       force = true;
     };
+    # Alternative session (programs.umbriel in modules/nixos/desktop).
+    "umbriel/config.toml" = {
+      source = ../config/umbriel/config.toml;
+      force = true;
+    };
     # Scheme dms renders into wezterm/colors.
     "wezterm/color-scheme".text = "dank-theme";
     "qt6ct/qt6ct.conf".text = ''

@@ -9,10 +9,15 @@
 # niri desktop with the dux (dms) shell and greeter. The shell itself is set
 # up in home-manager (modules/home/desktop).
 {
-  imports = [ inputs.dux-greeter.nixosModules.default ];
+  imports = [
+    inputs.dux-greeter.nixosModules.default
+    inputs.umbriel.nixosModules.default
+  ];
 
   programs.niri.enable = true;
-  services.displayManager.defaultSession = lib.mkForce "niri";
+  # Alternative scrolling compositor, selectable at the greeter.
+  programs.umbriel.enable = true;
+  services.displayManager.defaultSession = lib.mkForce "umbriel";
 
   programs.dms-greeter = {
     enable = true;
