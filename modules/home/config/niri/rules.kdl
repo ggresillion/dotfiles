@@ -3,6 +3,7 @@ window-rule {
     // WezTerm is semi-transparent: without this niri paints the focus-ring
     // colour behind it, so it looks grey.
     draw-border-with-background false
+    default-column-width { proportion 0.25; }
 }
 
 window-rule {
