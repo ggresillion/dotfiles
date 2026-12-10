@@ -36,6 +36,9 @@
 }
 
 :root {
+  /* Single window tint, same as WezTerm window_background_opacity (0.8 focused / 0.5 unfocused) */
+  --tint: color-mix(in srgb, var(--base) 80%, transparent) !important;
+  --glass: transparent !important;
   /* --- Zen Color Variables --- */
   --zen-primary-color: var(--primary) !important;
   --zen-colors-primary: var(--base) !important;
@@ -44,11 +47,11 @@
   --zen-colors-border: var(--outline) !important;
 
   /* --- Backgrounds --- */
-  --toolbar-bgcolor: var(--base) !important;
+  --toolbar-bgcolor: var(--glass) !important;
   /* --newtab-background-color: var(--overlay) !important; */
-  --zen-themed-toolbar-bg: var(--base) !important;
-  --zen-main-browser-background: var(--base) !important;
-  --toolbox-bgcolor-inactive: var(--base) !important;
+  --zen-themed-toolbar-bg: var(--glass) !important;
+  --zen-main-browser-background: var(--glass) !important;
+  --toolbox-bgcolor-inactive: var(--glass) !important;
   --zen-urlbar-background: var(--surface) !important;
   --zen-colors-input-bg: var(--surface) !important;
   --zen-themed-toolbar-bg-transparent: transparent !important;
@@ -69,12 +72,12 @@
   --arrowpanel-background: var(--overlay) !important;
   --sidebar-text-color: var(--text) !important;
   --lwt-sidebar-text-color: var(--text) !important;
-  --lwt-sidebar-background-color: var(--base) !important;
+  --lwt-sidebar-background-color: var(--glass) !important;
 }
 
 #zen-browser-background {
-  --zen-main-browser-background: var(--base) !important;
-  --zen-main-browser-background-old: var(--base) !important;
+  --zen-main-browser-background: var(--glass) !important;
+  --zen-main-browser-background-old: var(--glass) !important;
 }
 
 /* --- Sidebar & Layout --- */
@@ -82,11 +85,13 @@
 #navigator-toolbox,
 #zen-tabbox-wrapper,
 .sidebar-panel {
-  background-color: var(--base) !important;
+  background-color: var(--glass) !important;
 }
 
 #zen-sidebar-splitter {
-  background-color: var(--base) !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   opacity: 1 !important;
 }
 
@@ -99,7 +104,7 @@
 }
 
 #zen-appcontent-navbar-container {
-  background-color: var(--base) !important;
+  background-color: var(--glass) !important;
 }
 
 /* --- Navigation Controls --- */
@@ -216,7 +221,7 @@ toolbarbutton#tabs-newtab-button {
 }
 
 #TabsToolbar, hbox#titlebar {
-  background-color: var(--base) !important;
+  background-color: var(--glass) !important;
 }
 
 .zen-current-workspace-indicator-name {
@@ -526,4 +531,17 @@ panel[type="autocomplete-richlistbox"],
   #bottomBox {
     background-color: var(--overlay) !important;
   }
+}
+
+/* --- Transparency: tint drawn once on the outermost layer (inner layers use --glass = transparent) --- */
+#zen-main-app-wrapper {
+  background: var(--tint) !important;
+}
+:root:-moz-window-inactive {
+  --tint: color-mix(in srgb, var(--base) 50%, transparent) !important;
+}
+
+/* Sidebar: extra 20% darkening on top of the window tint */
+#navigator-toolbox {
+  background-color: color-mix(in srgb, var(--base) 20%, transparent) !important;
 }
