@@ -11,8 +11,13 @@
   nix.optimise.automatic = true;
   nix.gc = {
     automatic = true;
-    dates = "weekly";
-    options = lib.mkDefault "--delete-older-than 14d";
+    dates = "daily";
+    options = lib.mkDefault "--delete-older-than 3d";
+  };
+  # GC during builds when free space drops below 5 GiB, until 20 GiB are free.
+  nix.settings = {
+    min-free = 5 * 1024 * 1024 * 1024;
+    max-free = 20 * 1024 * 1024 * 1024;
   };
   nixpkgs.config.allowUnfree = true;
 

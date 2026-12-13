@@ -7,8 +7,8 @@
   services.btrbk.instances.home = {
     onCalendar = "hourly";
     settings = {
-      snapshot_preserve_min = "6h";
-      snapshot_preserve = "24h 7d";
+      snapshot_preserve_min = "2h";
+      snapshot_preserve = "12h 2d";
       snapshot_dir = "/home/.snapshots";
       subvolume."/home" = { };
     };
