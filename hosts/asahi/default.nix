@@ -1,21 +1,13 @@
 # 14" M3 MacBook Pro (J504) on nixos-aurora.
 #
 # Temporary workarounds, each to remove once its fix is upstream (status as
-# of 2026-12-07):
+# of 2026-12-14):
 #
-# 1. configuration.nix, m1n1ExtraOptions: aura#604 leaves the J504 GPU off by
-#    default because its power model is a stand-in worked out on the J613
-#    (M3 Air), not measured on the J504; these lines opt in to the same model
-#    the J504 used before, with the leakage read from this die's fuse
-#    (aura#369; the stand-in is kept when the fuse gives nothing). Remove when
-#    aura reads the J504's power inputs from the machine and turns its GPU on
-#    by default.
-# 2. configuration.nix, j504-swap-timestamps: 120 Hz instead of 60 fps on the
-#    internal panel. Remove when aurora-silicon/linux#2805 is in the pinned
-#    kernel: it stamps swaps from the record's .promotion bit (set on the
-#    J504) and drops the swap_timestamps field, so the patch then fails to
-#    apply.
-# 3. configuration.nix, aurora.t8122_pstate_cap=5 (experiment, 2026-11-18):
+# 1. configuration.nix, j504-swap-timestamps: 120 Hz instead of 60 fps on the
+#    internal panel. Remove when aurora-silicon/linux#4410 (merged on main
+#    2026-12-06, same change as the patch) is in the pinned kernel: the patch
+#    then fails to apply.
+# 2. configuration.nix, aurora.t8122_pstate_cap=5 (experiment, 2026-11-18):
 #    Aurora caps the M3 GPU at state 2 (618 MHz) of 8 pending power-management
 #    validation; this raises it to the driver's highest admitted state, 5
 #    (1056 MHz). The option is named aurora.* since linux#3513 (the old
@@ -25,7 +17,13 @@
 #    never lowers the GPU when hot; the fan, SMC and SoC protections remain.
 #    M3 Airs run state 5 daily (omacom/linux-aurora#164); watch
 #    temperatures under sustained 3D load (omacom/linux-aurora#500).
+#    States 6..=8 need the thermal-limit series (linux#2203, being replaced
+#    by freber/linux t8122-pstate-73-main), which only defaults to them on
+#    boards whose SMC lists every SoC die key (the J615 today).
 #    Remove if the GPU hangs, or once upstream raises the default.
+#
+# The J504 GPU no longer needs m1n1 opt-in lines: aura#648 (in the pinned
+# aura) gives every T8122 board the M3 graphics defaults.
 #
 # After removing one, check the panel (niri msg outputs, a vsynced app at
 # ~120 fps) and that aura still boots: a broken aura is recovered from macOS
