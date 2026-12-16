@@ -9,20 +9,12 @@
 
   hardware.asahi.enable = true;
 
-  # Workaround 1 (see default.nix): aura config lines, appended to Stage 2.
-  # The GPU line alone has no power model, so the stand-in is needed too; the
-  # fuse line replaces its leakage with this die's value when it has one.
-  boot.m1n1ExtraOptions = ''
-    chosen.asahi,t8122-gpu=1
-    chosen.asahi,t8122-gpu-power-standin=1
-    chosen.asahi,t8122-gpu-fuse-leakage=1'';
-
-  # Workaround 3 (see default.nix): GPU up to performance state 5.
+  # Workaround 2 (see default.nix): GPU up to performance state 5.
   boot.kernelParams = [ "aurora.t8122_pstate_cap=5" ];
 
-  # Workaround 2 (see default.nix): the J504 panel runs at 120 Hz but its
+  # Workaround 1 (see default.nix): the J504 panel runs at 120 Hz but its
   # swaps go out unstamped, which the 14.7 DCP firmware completes at 60 fps.
-  # aurora-silicon/linux#2805 stamps every ProMotion panel, the J504 included.
+  # aurora-silicon/linux#4410 (merged 2026-12-06) stamps the J504's swaps.
   # Remove when it is in the pinned kernel (the patch then fails to apply);
   # drop this whole boot.kernelPackages override with it.
   # Passed to the Asahi kernel directly: through boot.kernelPatches it would
