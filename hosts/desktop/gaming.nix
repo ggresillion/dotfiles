@@ -1,16 +1,13 @@
 {
   config,
-  inputs,
   pkgs,
   ...
 }:
 
 {
-  nixpkgs.overlays = [ inputs.millennium.overlays.default ];
-
   programs.steam = {
     enable = true;
-    package = pkgs.millennium-steam.override {
+    package = pkgs.steamWithMillennium.override {
       # Let pressure-vessel (Proton's container) see the host's OpenXR
       # runtime (WiVRn, see ./vr.nix).
       extraEnv.PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = 1;
