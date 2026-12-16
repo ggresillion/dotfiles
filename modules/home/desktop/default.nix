@@ -49,6 +49,15 @@ in
     SDL_VIDEODRIVER = "wayland,x11";
   };
 
+  # Cursor for GTK/X11/Wayland apps; umbriel sets the same in its config.
+  home.pointerCursor = {
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Classic";
+    size = 24;
+    gtk.enable = true;
+    x11.enable = true;
+  };
+
   # dms runs as a user service: it never sees home.sessionVariables, and
   # its quickshell has no qt6ct plugin, so tray icons only resolved from
   # hicolor (the rest showed as missing-icon squares). Quickshell takes its

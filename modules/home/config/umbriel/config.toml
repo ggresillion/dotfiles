@@ -26,6 +26,8 @@ disable_while_typing = true
 sensitivity = 0.0
 
 [input.cursor]
+theme = "Bibata-Modern-Classic"
+size = 24
 # niri: warp-mouse-to-focus
 follows_focus = true
 
