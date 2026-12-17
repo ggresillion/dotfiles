@@ -37,6 +37,10 @@
       };
     };
 
+  # `k2he-flash`: Keychron K2 HE firmware with OpenRGB support
+  # (pkgs/keychron-k2-he-firmware explains why not the stock one).
+  environment.systemPackages = [ pkgs.k2he-flash ];
+
   # The server only detects devices at startup: restart it on keyboard replug.
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="0e20", RUN+="${pkgs.systemd}/bin/systemctl --no-block try-restart openrgb.service"

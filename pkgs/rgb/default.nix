@@ -67,9 +67,15 @@ writeShellApplication {
       [[ "$(cat "$run/rgb.req")" == "$me" ]] || exit 0
 
       # Static mode when the device has one ('Solid Color' on QMK), else Direct.
+      # The server may list a device twice: send once per location (fewer
+      # SMBus writes to the RAM).
       mapfile -t args < <(devices "$wait" | awk -v c="$hex" '
-        function out() { if (id != "") printf "--device\n%s\n--mode\n%s\n--color\n%s\n", id, m, c }
-        /^[0-9]+: / { out(); id = $1 + 0; m = "direct" }
+        function out() {
+          if (id != "" && !seen[loc]++)
+            printf "--device\n%s\n--mode\n%s\n--color\n%s\n", id, m, c
+        }
+        /^[0-9]+: / { out(); id = $1 + 0; m = "direct"; loc = id }
+        /^ *Location:/ { loc = $0 }
         /^ *Modes:/ && /[[ ]Static([] ]|$)/ { m = "static" }
         /^ *Modes:/ && /Solid Color/ { m = "Solid Color" }
         END { out() }

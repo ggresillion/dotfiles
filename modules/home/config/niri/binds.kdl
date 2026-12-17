@@ -9,7 +9,7 @@ binds {
 
     // === Launcher (shell binds live in shell.kdl) ===
     Mod+Space repeat=false { spawn "vicinae" "toggle"; }
-    // Keychron K2 HE RGB key, mapped to F24 in Keychron Launcher
+    // Keychron K2 HE RGB key: changes the effect and taps F24 (pkgs/keychron-k2-he-firmware)
     F24 repeat=false hotkey-overlay-title="Cycle RGB: off / white / auto" { spawn "rgb" "next"; }
 
     // === Window Management ===

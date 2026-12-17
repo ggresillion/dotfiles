@@ -7,4 +7,6 @@ final: prev: {
   xrizer-git = final.callPackage ./xrizer-git { };
   rgb = final.callPackage ./rgb { };
   gpu-oc = final.callPackage ./gpu-oc { };
+  # Keychron K2 HE firmware with Keychron RGB (OpenRGB); `k2he-flash` flashes it.
+  k2he-flash = final.callPackage ./keychron-k2-he-firmware { };
 }
