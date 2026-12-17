@@ -76,6 +76,14 @@ in
   # its bundled xrizer 0.5 when the key is missing there. Lives in $HOME, not
   # /etc: native games run in Steam's pressure-vessel container, which sees
   # $HOME and /nix/store but not the host's /etc.
+  # WiVRn writes openvrpaths.vrpath on start but leaves it behind on stop.
+  # Proton then loads xrizer for every game (even non-VR ones), which
+  # panics without an active OpenXR runtime. Drop the file when WiVRn stops;
+  # it is rewritten on the next start.
+  systemd.user.services.wivrn.serviceConfig.ExecStopPost = [
+    "${pkgs.coreutils}/bin/rm -f %h/.config/openvr/openvrpaths.vrpath"
+  ];
+
   systemd.tmpfiles.rules = [
     "L+ ${config.users.users.guillaume.home}/.local/share/xrizer - - - - ${pkgs.xrizer-git}/lib/xrizer"
   ];
