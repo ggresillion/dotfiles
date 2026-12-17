@@ -11,5 +11,6 @@
     github-cli
     lazygit
     gnumake
+    miniserve
   ];
 }
