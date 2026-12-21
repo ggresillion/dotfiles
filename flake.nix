@@ -69,10 +69,7 @@
     };
     # M3 GPU/display stack for the asahi host. Not following nixpkgs on
     # purpose: the host builds on Aurora's pins to hit its binary cache.
-    # On main because channel-testing still pins a kernel without
-    # aurora-silicon/linux#3114/#3513 and an aura without aura#604 (the J504
-    # display and GPU). Go back to channel-testing once it carries both.
-    aurora.url = "github:aurora-silicon/nixos-aurora/main";
+    aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
     catppuccin-limine = {
       url = "github:catppuccin/limine";
       flake = false;

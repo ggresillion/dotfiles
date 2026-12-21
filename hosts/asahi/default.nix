@@ -1,13 +1,9 @@
 # 14" M3 MacBook Pro (J504) on nixos-aurora.
 #
-# Temporary workarounds, each to remove once its fix is upstream (status as
-# of 2026-12-14):
+# Temporary workaround, to remove once its fix is upstream (status as of
+# 2026-12-21):
 #
-# 1. configuration.nix, j504-swap-timestamps: 120 Hz instead of 60 fps on the
-#    internal panel. Remove when aurora-silicon/linux#4410 (merged on main
-#    2026-12-06, same change as the patch) is in the pinned kernel: the patch
-#    then fails to apply.
-# 2. configuration.nix, aurora.t8122_pstate_cap=5 (experiment, 2026-11-18):
+# configuration.nix, aurora.t8122_pstate_cap=5 (experiment, 2026-11-18):
 #    Aurora caps the M3 GPU at state 2 (618 MHz) of 8 pending power-management
 #    validation; this raises it to the driver's highest admitted state, 5
 #    (1056 MHz). The option is named aurora.* since linux#3513 (the old
@@ -25,9 +21,11 @@
 # The J504 GPU no longer needs m1n1 opt-in lines: aura#648 (in the pinned
 # aura) gives every T8122 board the M3 graphics defaults.
 #
-# After removing one, check the panel (niri msg outputs, a vsynced app at
-# ~120 fps) and that aura still boots: a broken aura is recovered from macOS
-# by restoring m1n1/boot.bin.old on the ESP.
+# The J504 swap-timestamp patch is gone: aurora-silicon/linux#4410 is in the
+# pinned kernel.
+#
+# After removing it, check that aura still boots: a broken aura is recovered
+# from macOS by restoring m1n1/boot.bin.old on the ESP.
 { config, inputs, ... }:
 
 let
@@ -55,7 +53,6 @@ in
   aurora.desktop = "minimal";
   aurora.update.flake = "${config.users.users.guillaume.home}/nixos#guillaume-asahi";
 
-  # Aurora leaves sshd off and port 22 closed by default.
+  # Aurora leaves sshd off by default; startAtBoot also opens its ports (#708).
   aurora.openssh.startAtBoot = true;
-  services.openssh.openFirewall = true;
 }

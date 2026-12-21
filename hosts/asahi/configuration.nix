@@ -1,34 +1,12 @@
-{
-  config,
-  lib,
-  ...
-}:
+{ lib, ... }:
 
 {
   networking.hostName = "guillaume-asahi";
 
   hardware.asahi.enable = true;
 
-  # Workaround 2 (see default.nix): GPU up to performance state 5.
+  # Workaround (see default.nix): GPU up to performance state 5.
   boot.kernelParams = [ "aurora.t8122_pstate_cap=5" ];
-
-  # Workaround 1 (see default.nix): the J504 panel runs at 120 Hz but its
-  # swaps go out unstamped, which the 14.7 DCP firmware completes at 60 fps.
-  # aurora-silicon/linux#4410 (merged 2026-12-06) stamps the J504's swaps.
-  # Remove when it is in the pinned kernel (the patch then fails to apply);
-  # drop this whole boot.kernelPackages override with it.
-  # Passed to the Asahi kernel directly: through boot.kernelPatches it would
-  # be applied twice (nixos-apple-silicon forwards them and NixOS adds them).
-  boot.kernelPackages = lib.mkForce (
-    config.hardware.asahi.pkgs.linux-asahi.override {
-      _kernelPatches = config.boot.kernelPatches ++ [
-        {
-          name = "j504-swap-timestamps";
-          patch = ./patches/j504-swap-timestamps.patch;
-        }
-      ];
-    }
-  );
 
   # m1n1 + U-Boot expose a bare UEFI: no Secure Boot and no writable EFI
   # variables, so limine's secure boot setup from common can't apply.
