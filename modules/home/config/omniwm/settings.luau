@@ -994,10 +994,10 @@ return {
                 },
                 denied = false,
                 name = "helper",
-                payload = "3cf2417a6cf42117a9a0d42f7fbd8485805f55f89d796ee10fb970ee164438e5",
-                sha256 = "fa06357bb41653727dd5d9d4028a1e95ceb90e2c5d8231aa1c5c03cc855996dd",
+                payload = "ee02c9cb911dbe5f12d19a8b2ded74196cfa48864330065b74c114cfca7cc400",
+                sha256 = "b0f3441b66c8f0ac8a86c96bf7ae788871006e247f9428c47dd018d87dba90de",
                 source = "origin:1486348142/style/styles/mullion",
-                version = "0.6.0",
+                version = "0.11.0",
             },
         },
         widgets = {
@@ -1064,5 +1064,8 @@ return {
     },
     borders = {
         width = 2,
+    },
+    general = {
+        ipcEnabled = true,
     },
 }
