@@ -17,6 +17,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -24,10 +25,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -89,8 +92,24 @@
           "id": "vpn",
           "enabled": true
         },
-        "battery",
-        "cpuUsage",
+        {
+          "id": "battery",
+          "enabled": true,
+          "batteryDirection": "vertical"
+        },
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
+        },
         {
           "id": "dankKDEConnect",
           "enabled": true
@@ -100,6 +119,10 @@
         "workspaceSwitcher"
       ],
       "rightWidgets": [
+        {
+          "id": "dankActions:variant_wallpaperPicker",
+          "enabled": true
+        },
         "systemTray",
         {
           "id": "clock",
@@ -136,7 +159,7 @@
       "attachToScreenEdge": false
     }
   ],
-  "configVersion": 42,
+  "configVersion": 52,
   "dmsWindowsFloatingSeeded": [
     "niri",
     "mango"
@@ -294,5 +317,7 @@
   "desktopWidgetInstances": [],
   "mouseAccelSpeed": 0,
   "mouseLeftHanded": false,
-  "mouseAccelProfile": "flat"
+  "mouseAccelProfile": "flat",
+  "motionDuration": 0,
+  "controlCenterColumns": 8
 }

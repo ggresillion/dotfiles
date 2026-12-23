@@ -36,8 +36,8 @@
 }
 
 :root {
-  /* Single window tint, same as WezTerm window_background_opacity (0.8 focused / 0.5 unfocused) */
-  --tint: color-mix(in srgb, var(--base) 80%, transparent) !important;
+  /* Single window tint, same as WezTerm window_background_opacity (0.88 focused / 0.6 unfocused) */
+  --tint: color-mix(in srgb, var(--base) 88%, transparent) !important;
   --glass: transparent !important;
   /* --- Zen Color Variables --- */
   --zen-primary-color: var(--primary) !important;
@@ -538,7 +538,7 @@ panel[type="autocomplete-richlistbox"],
   background: var(--tint) !important;
 }
 :root:-moz-window-inactive {
-  --tint: color-mix(in srgb, var(--base) 50%, transparent) !important;
+  --tint: color-mix(in srgb, var(--base) 60%, transparent) !important;
 }
 
 /* Sidebar: extra 20% darkening on top of the window tint */

@@ -40,7 +40,7 @@ local config = {
 	},
 	enable_tab_bar = false,
 	window_close_confirmation = "NeverPrompt",
-	window_background_opacity = 0.8,
+	window_background_opacity = 0.88,
 	macos_window_background_blur = 40,
 	window_decorations = "INTEGRATED_BUTTONS|RESIZE",
 	keys = {
@@ -60,7 +60,7 @@ end
 
 wezterm.on("window-focus-changed", function(window)
 	window:set_config_overrides({
-		window_background_opacity = window:is_focused() and 0.8 or 0.5,
+		window_background_opacity = window:is_focused() and 0.88 or 0.6,
 	})
 end)
 

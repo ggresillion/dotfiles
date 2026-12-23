@@ -93,7 +93,7 @@ block_capture = true
 
 [[window_rule]]
 match.is_focused = false
-opacity = 0.90
+opacity = 0.95
 
 # ==============================================================================
 # Keybinds (niri: binds.kdl + shell.kdl). This table replaces Umbriel's defaults.

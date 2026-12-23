@@ -48,10 +48,11 @@
       "Default": []
     },
     "monitorScenes": {
-      "DP-1": "3660348531"
+      "DP-1": "1772089873"
     },
     "activeType": "scene",
-    "generateStaticWallpaper": true
+    "generateStaticWallpaper": true,
+    "pickerScrollPositions": {}
   },
   "discordVoice": {
     "enabled": false
@@ -67,5 +68,25 @@
   },
   "emojiPicker": {
     "enabled": true
+  },
+  "dankActions": {
+    "enabled": true,
+    "variants": [
+      {
+        "id": "variant_wallpaperPicker",
+        "name": "Wallpaper Picker",
+        "icon": "wallpaper",
+        "displayText": "",
+        "displayCommand": "",
+        "clickCommand": "dms ipc call linuxWallpaperEngine picker",
+        "middleClickCommand": "",
+        "rightClickCommand": "",
+        "updateInterval": 0,
+        "visibilityCommand": "",
+        "visibilityInterval": 0,
+        "showIcon": true,
+        "showText": false
+      }
+    ]
   }
 }
