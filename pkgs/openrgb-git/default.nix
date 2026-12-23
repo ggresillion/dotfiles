@@ -10,7 +10,7 @@
   qt6,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation {
   pname = "openrgb";
   version = "git-2026-07-16";
 
@@ -72,4 +72,4 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.linux;
     mainProgram = "openrgb";
   };
-})
+}

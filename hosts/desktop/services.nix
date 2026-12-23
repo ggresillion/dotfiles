@@ -1,4 +1,4 @@
-{ ... }:
+_:
 
 {
   # 16261-16262: Project Zomboid dedicated server

@@ -8,12 +8,12 @@
   ];
 
   # Same everyday extras as the desktop, minus the AMD-specific monitoring
-  # tools (amdgpu_top, nvtopPackages.amd): this GPU is Intel+Nvidia, so
-  # nvtopPackages.full covers both instead.
+  # tools (amdgpu_top): this GPU is Intel+Nvidia, so
+  # nvtop (all GPU families) is kept.
   home.packages = with pkgs; [
     vesktop
     gocryptfs
-    nvtopPackages.full
+    nvtop
     tor-browser
     qbittorrent
     caprine

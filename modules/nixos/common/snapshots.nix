@@ -1,4 +1,4 @@
-{ ... }:
+_:
 
 {
   # Hourly local btrfs snapshots of /home (the @home subvolume). These protect

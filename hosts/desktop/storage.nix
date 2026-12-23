@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   fileSystems."/mnt/hdd" = {
     device = "/dev/disk/by-label/HDD";
     # ntfs3 is the in-kernel NTFS driver: much faster than ntfs-3g (FUSE).

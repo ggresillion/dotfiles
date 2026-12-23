@@ -5,7 +5,7 @@
   home.packages = with pkgs; [
     vesktop
     gocryptfs
-    nvtopPackages.amd
+    nvtop
     tor-browser
     qbittorrent
     caprine
