@@ -34,16 +34,17 @@ in
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
   # AMD
-  services.xserver.videoDrivers = [ "amdgpu" ];
   hardware.graphics.enable32Bit = true;
   # enable tweaking
   hardware.amdgpu.overdrive.enable = true;
 
-  # 32-bit audio for gaming
-  services.pipewire.alsa.support32Bit = true;
-
-  services.fwupd.enable = true;
-  services.upower.enable = true;
+  services = {
+    xserver.videoDrivers = [ "amdgpu" ];
+    # 32-bit audio for gaming
+    pipewire.alsa.support32Bit = true;
+    fwupd.enable = true;
+    upower.enable = true;
+  };
 
   # Docker
   virtualisation.docker.enable = true;

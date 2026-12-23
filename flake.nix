@@ -96,10 +96,12 @@
       # A host directory holds the system config (default.nix) and the
       # home-manager config (home.nix).
       homeManagerConfig = host: {
-        home-manager.useGlobalPkgs = true;
-        home-manager.useUserPackages = true;
-        home-manager.users.guillaume = import (host + "/home.nix");
-        home-manager.extraSpecialArgs = { inherit inputs; };
+        home-manager = {
+          useGlobalPkgs = true;
+          useUserPackages = true;
+          users.guillaume = import (host + "/home.nix");
+          extraSpecialArgs = { inherit inputs; };
+        };
       };
 
       mkHost =

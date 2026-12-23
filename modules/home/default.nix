@@ -11,10 +11,11 @@
   ];
 
   programs.home-manager.enable = true;
-  home.enableNixpkgsReleaseCheck = false;
 
-  home.username = "guillaume";
-  home.homeDirectory =
-    if pkgs.stdenv.hostPlatform.isDarwin then "/Users/guillaume" else "/home/guillaume";
-  home.stateVersion = "26.05";
+  home = {
+    enableNixpkgsReleaseCheck = false;
+    username = "guillaume";
+    homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/guillaume" else "/home/guillaume";
+    stateVersion = "26.05";
+  };
 }

@@ -35,29 +35,31 @@ in
     inputs.dux-calendar.homeModules.default
   ];
 
-  home.packages = with pkgs; [
-    wl-clipboard
-    qt6.qttools
-    papirus-icon-theme
-    inputs.dux-gop.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
+  home = {
+    packages = with pkgs; [
+      wl-clipboard
+      qt6.qttools
+      papirus-icon-theme
+      inputs.dux-gop.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
 
-  home.sessionVariables = {
-    # Qt apps use the matugen-generated theme through qt6ct
-    QT_QPA_PLATFORMTHEME = "qt6ct";
-    # Prefer Wayland, fallback to X11 if unavailable
-    GDK_BACKEND = "wayland,x11";
-    SDL_VIDEODRIVER = "wayland,x11";
-  };
+    sessionVariables = {
+      # Qt apps use the matugen-generated theme through qt6ct
+      QT_QPA_PLATFORMTHEME = "qt6ct";
+      # Prefer Wayland, fallback to X11 if unavailable
+      GDK_BACKEND = "wayland,x11";
+      SDL_VIDEODRIVER = "wayland,x11";
+    };
 
-  # Cursor for GTK/X11/Wayland apps; umbriel sets the same in its config.
-  home.pointerCursor = {
-    enable = true;
-    package = pkgs.bibata-cursors;
-    name = "Bibata-Modern-Classic";
-    size = 24;
-    gtk.enable = true;
-    x11.enable = true;
+    # Cursor for GTK/X11/Wayland apps; umbriel sets the same in its config.
+    pointerCursor = {
+      enable = true;
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Classic";
+      size = 24;
+      gtk.enable = true;
+      x11.enable = true;
+    };
   };
 
   # dms runs as a user service: it never sees home.sessionVariables, and
@@ -89,26 +91,28 @@ in
     '';
   };
 
-  programs.dank-material-shell = {
-    enable = true;
-    systemd.enable = true;
-    # khal fails to build on current nixpkgs
-    enableCalendarEvents = false;
-  };
+  programs = {
+    dank-material-shell = {
+      enable = true;
+      systemd.enable = true;
+      # khal fails to build on current nixpkgs
+      enableCalendarEvents = false;
+    };
 
-  programs.dux-files = {
-    enable = true;
-    quickshell.package = quickshell;
-  };
-  programs.dsearch.enable = true;
-  programs.dank-calendar = {
-    enable = true;
-    quickshell.package = quickshell;
-  };
+    dux-files = {
+      enable = true;
+      quickshell.package = quickshell;
+    };
+    dsearch.enable = true;
+    dank-calendar = {
+      enable = true;
+      quickshell.package = quickshell;
+    };
 
-  # The launcher (Mod+Space) needs its server running.
-  programs.vicinae = {
-    enable = true;
-    systemd.enable = true;
+    # The launcher (Mod+Space) needs its server running.
+    vicinae = {
+      enable = true;
+      systemd.enable = true;
+    };
   };
 }

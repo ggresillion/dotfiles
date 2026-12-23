@@ -43,34 +43,38 @@
     ];
   };
 
-  services.dnsmasq = {
-    enable = true;
+  services = {
+    dnsmasq = {
+      enable = true;
 
-    settings = {
-      no-resolv = true;
+      settings = {
+        no-resolv = true;
 
-      server = [
-        "1.1.1.1"
-        "1.0.0.1"
-        "2606:4700:4700::1111"
-        "2606:4700:4700::1001"
-      ];
+        server = [
+          "1.1.1.1"
+          "1.0.0.1"
+          "2606:4700:4700::1111"
+          "2606:4700:4700::1001"
+        ];
 
-      cache-size = 1000;
+        cache-size = 1000;
 
-      listen-address = [
-        "127.0.0.1"
-        "::1"
-      ];
+        listen-address = [
+          "127.0.0.1"
+          "::1"
+        ];
 
-      bind-interfaces = true;
+        bind-interfaces = true;
+      };
     };
+
+    # Speed up boot
+    timesyncd.enable = false;
+    chrony.enable = true;
   };
 
   # Speed up boot
   systemd.services.NetworkManager-wait-online.enable = false;
-  services.timesyncd.enable = false;
-  services.chrony.enable = true;
   systemd.oomd.enable = false;
 
   # Dates as dd/mm/yyyy

@@ -50,9 +50,11 @@ in
   ];
 
   # Hardware stack only: niri and the dux greeter stay the desktop.
-  aurora.desktop = "minimal";
-  aurora.update.flake = "${config.users.users.guillaume.home}/nixos#guillaume-asahi";
+  aurora = {
+    desktop = "minimal";
+    update.flake = "${config.users.users.guillaume.home}/nixos#guillaume-asahi";
 
-  # Aurora leaves sshd off by default; startAtBoot also opens its ports (#708).
-  aurora.openssh.startAtBoot = true;
+    # Aurora leaves sshd off by default; startAtBoot also opens its ports (#708).
+    openssh.startAtBoot = true;
+  };
 }

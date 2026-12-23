@@ -9,36 +9,38 @@
 { pkgs, ... }:
 
 {
-  services.jellyfin = {
-    enable = true; # http://<lan-ip>:8096
-    openFirewall = true;
-  };
+  services = {
+    jellyfin = {
+      enable = true; # http://<lan-ip>:8096
+      openFirewall = true;
+    };
 
-  services.seerr = {
-    enable = true; # http://<lan-ip>:5055
-    openFirewall = true; # reachable from the TV / Moonfin plugin
-  };
+    seerr = {
+      enable = true; # http://<lan-ip>:5055
+      openFirewall = true; # reachable from the TV / Moonfin plugin
+    };
 
-  services.radarr = {
-    enable = true; # http://localhost:7878
-    user = "guillaume";
-    group = "users";
-  };
+    radarr = {
+      enable = true; # http://localhost:7878
+      user = "guillaume";
+      group = "users";
+    };
 
-  services.sonarr = {
-    enable = true; # http://localhost:8989
-    user = "guillaume";
-    group = "users";
-  };
+    sonarr = {
+      enable = true; # http://localhost:8989
+      user = "guillaume";
+      group = "users";
+    };
 
-  services.prowlarr.enable = true; # http://localhost:9696
-  services.jackett.enable = true; # http://localhost:9117 (superseded by Prowlarr)
+    prowlarr.enable = true; # http://localhost:9696
+    jackett.enable = true; # http://localhost:9117 (superseded by Prowlarr)
 
-  services.qbittorrent = {
-    enable = true; # http://localhost:8080 (temp admin password in journal)
-    user = "guillaume";
-    group = "users";
-    extraArgs = [ "--confirm-legal-notice" ];
+    qbittorrent = {
+      enable = true; # http://localhost:8080 (temp admin password in journal)
+      user = "guillaume";
+      group = "users";
+      extraArgs = [ "--confirm-legal-notice" ];
+    };
   };
 
   # Deezer downloader web UI: http://localhost:5000 -> /mnt/hdd/Music

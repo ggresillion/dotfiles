@@ -14,16 +14,30 @@
     inputs.umbriel.nixosModules.default
   ];
 
-  programs.niri.enable = true;
-  # Alternative scrolling compositor, selectable at the greeter.
-  programs.umbriel.enable = true;
-  services.displayManager.defaultSession = lib.mkForce "umbriel";
+  programs = {
+    niri.enable = true;
+    # Alternative scrolling compositor, selectable at the greeter.
+    umbriel.enable = true;
 
-  programs.dms-greeter = {
-    enable = true;
-    compositor.name = "niri";
-    # Copies the Dux Shell theme and wallpaper into the greeter.
-    configHome = config.users.users.guillaume.home;
+    dms-greeter = {
+      enable = true;
+      compositor.name = "niri";
+      # Copies the Dux Shell theme and wallpaper into the greeter.
+      configHome = config.users.users.guillaume.home;
+    };
+  };
+
+  services = {
+    displayManager.defaultSession = lib.mkForce "umbriel";
+
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      pulse.enable = true;
+    };
+
+    power-profiles-daemon.enable = true;
+    udisks2.enable = true;
   };
 
   xdg.portal = {
@@ -34,21 +48,13 @@
   # Prefer Wayland for electron-based apps (Vesktop, VSCode, etc.)
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-  hardware.graphics.enable = true;
-
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    pulse.enable = true;
+  hardware = {
+    graphics.enable = true;
+    bluetooth.enable = true;
+    xpadneo.enable = true;
+    # Lets `qmk flash` reach keyboard bootloaders without sudo.
+    keyboard.qmk.enable = true;
   };
-
-  hardware.bluetooth.enable = true;
-  hardware.xpadneo.enable = true;
-  # Lets `qmk flash` reach keyboard bootloaders without sudo.
-  hardware.keyboard.qmk.enable = true;
-
-  services.power-profiles-daemon.enable = true;
-  services.udisks2.enable = true;
 
   environment.systemPackages = [
     pkgs.xwayland-satellite

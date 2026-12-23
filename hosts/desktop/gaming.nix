@@ -5,29 +5,45 @@
 }:
 
 {
-  programs.steam = {
-    enable = true;
-    package = pkgs.steamWithMillennium.override {
-      # Let pressure-vessel (Proton's container) see the host's OpenXR
-      # runtime (WiVRn, see ./vr.nix).
-      extraEnv.PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = 1;
-    };
-    remotePlay.openFirewall = true;
-    # SteamOS-like session ("Steam" in the greeter) for HDR: niri has no
-    # color management, so HDR only works with gamescope driving the display.
-    gamescopeSession = {
+  programs = {
+    steam = {
       enable = true;
-      args = [
-        "-W"
-        "5120"
-        "-H"
-        "1440"
-        "-r"
-        "240"
-        "--hdr-enabled"
-        "--adaptive-sync"
-      ];
+      package = pkgs.steamWithMillennium.override {
+        # Let pressure-vessel (Proton's container) see the host's OpenXR
+        # runtime (WiVRn, see ./vr.nix).
+        extraEnv.PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = 1;
+      };
+      remotePlay.openFirewall = true;
+      # SteamOS-like session ("Steam" in the greeter) for HDR: niri has no
+      # color management, so HDR only works with gamescope driving the display.
+      gamescopeSession = {
+        enable = true;
+        args = [
+          "-W"
+          "5120"
+          "-H"
+          "1440"
+          "-r"
+          "240"
+          "--hdr-enabled"
+          "--adaptive-sync"
+        ];
+      };
     };
+
+    gamemode = {
+      enable = true;
+      settings = {
+        # Higher CPU priority for the game process (run with `gamemoderun`).
+        general.renice = 10;
+        # No GPU settings here: LACT manages the RX 9070's performance level
+        # (use its per-game profiles), and both writing it would conflict.
+      };
+    };
+
+    # Managed gamescope wrapper (setuid capabilities for KMS/VT switching),
+    # used for per-game HDR: gamescope --hdr-enabled -- %command%
+    gamescope.enable = true;
   };
 
   # The Steam library is the @steam subvolume (see ./disko.nix), mounted as
@@ -40,25 +56,97 @@
   # .desktop files (niri, steam) under /run/current-system/sw/share.
   environment.pathsToLink = [ "/share/wayland-sessions" ];
 
-  # Latest kernel instead of the default LTS: the RX 9070 (RDNA4) gets amdgpu
-  # fixes and performance improvements with every kernel release.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot = {
+    # Latest kernel instead of the default LTS: the RX 9070 (RDNA4) gets amdgpu
+    # fixes and performance improvements with every kernel release.
+    kernelPackages = pkgs.linuxPackages_latest;
 
-  # ntsync: kernel implementation of Windows sync primitives. Proton (CachyOS,
-  # GE, Valve 10+) uses it automatically when /dev/ntsync exists, giving
-  # smoother frametimes in CPU-heavy games. Built as a module, not autoloaded.
-  boot.kernelModules = [ "ntsync" ];
+    # ntsync: kernel implementation of Windows sync primitives. Proton (CachyOS,
+    # GE, Valve 10+) uses it automatically when /dev/ntsync exists, giving
+    # smoother frametimes in CPU-heavy games. Built as a module, not autoloaded.
+    kernelModules = [ "ntsync" ];
 
-  # sched_ext scheduler tuned for interactivity: prioritises the game's
-  # latency-critical threads over background work (builds, browser, etc.).
-  # --performance: no core compaction/power saving, all cores stay ready.
-  # Check it is running with `cat /sys/kernel/sched_ext/root/ops`.
-  services.scx-loader = {
-    enable = true;
-    config = {
-      default_sched = "scx_lavd";
-      default_mode = "Auto";
-      scheds.scx_lavd.auto_mode = [ "--performance" ];
+    kernel.sysctl = {
+      # Recommended with zram (below): swapping to RAM is cheap, so the kernel
+      # should prefer it over dropping file cache (default 60 is tuned for
+      # disk swap).
+      "vm.swappiness" = 180;
+      # Split-lock detection slows down (or stutters) games doing split locked
+      # accesses, common under Proton. SteamOS disables it too.
+      "kernel.split_lock_mitigate" = 0;
+    };
+  };
+
+  services = {
+    # sched_ext scheduler tuned for interactivity: prioritises the game's
+    # latency-critical threads over background work (builds, browser, etc.).
+    # --performance: no core compaction/power saving, all cores stay ready.
+    # Check it is running with `cat /sys/kernel/sched_ext/root/ops`.
+    scx-loader = {
+      enable = true;
+      config = {
+        default_sched = "scx_lavd";
+        default_mode = "Auto";
+        scheds.scx_lavd.auto_mode = [ "--performance" ];
+      };
+    };
+
+    # Kills the biggest process before RAM is completely full, instead of the
+    # whole desktop freezing (systemd-oomd is disabled in modules/nixos/common).
+    earlyoom.enable = true;
+
+    # Declarative LACT: /etc/lact/config.yaml becomes a read-only symlink, so
+    # changes made in the GUI are lost. Tune the values here instead.
+    lact = {
+      enable = true;
+      settings =
+        let
+          gpu = "1002:7550-1458:2424-0000:03:00.0"; # RX 9070 XT
+          # OC: the 9070 XT is power-limited, so max power cap + undervolt
+          # gives higher sustained clocks.
+          oc = {
+            fan_control_enabled = false;
+            pmfw_options.zero_rpm = true; # fans stop at idle
+            power_cap = 374.0; # max allowed (stock 330)
+            performance_level = "manual"; # needed to force the power profile
+            power_profile_mode_index = 0; # BOOTUP_DEFAULT
+            # voltage_offset removed 2026-11-11 (Portal 2 artifacts at -30 mV);
+            # "vo 0" is rejected by the kernel (EINVAL), so omit it instead.
+          };
+          stock = {
+            fan_control_enabled = false;
+            power_cap = 330.0;
+            performance_level = "auto";
+          };
+        in
+        {
+          version = 7;
+          daemon = {
+            log_level = "info";
+            admin_group = "wheel";
+            disable_clocks_cleanup = false;
+          };
+          apply_settings_timer = 5;
+          # OC is the default (applied when no profile rule matches).
+          gpus.${gpu} = oc;
+          profiles = {
+            VR = {
+              gpus.${gpu} = oc // {
+                performance_level = "manual"; # needed for the power profile
+                power_profile_mode_index = 4; # VR
+                pmfw_options.zero_rpm = true;
+              };
+              rule = {
+                type = "process";
+                filter.name = ".wivrn-server-wrapped";
+              };
+            };
+            # Fallback to rule out the OC when debugging crashes:
+            # select it in the LACT GUI (disables auto-switching until reverted).
+            Stock.gpus.${gpu} = stock;
+          };
+          auto_switch_profiles = true;
+        };
     };
   };
 
@@ -72,90 +160,11 @@
   # causes small slowdowns instead of freezes. The disk partition stays for
   # hibernation.
   zramSwap.enable = true;
-  # Recommended with zram: swapping to RAM is cheap, so the kernel should
-  # prefer it over dropping file cache (default 60 is tuned for disk swap).
-  boot.kernel.sysctl."vm.swappiness" = 180;
-
-  # Kills the biggest process before RAM is completely full, instead of the
-  # whole desktop freezing (systemd-oomd is disabled in modules/nixos/common).
-  services.earlyoom.enable = true;
-
-  programs.gamemode = {
-    enable = true;
-    settings = {
-      # Higher CPU priority for the game process (run with `gamemoderun`).
-      general.renice = 10;
-      # No GPU settings here: LACT manages the RX 9070's performance level
-      # (use its per-game profiles), and both writing it would conflict.
-    };
-  };
-
-  # Managed gamescope wrapper (setuid capabilities for KMS/VT switching),
-  # used for per-game HDR: gamescope --hdr-enabled -- %command%
-  programs.gamescope.enable = true;
-
-  # Declarative LACT: /etc/lact/config.yaml becomes a read-only symlink, so
-  # changes made in the GUI are lost. Tune the values here instead.
-  services.lact = {
-    enable = true;
-    settings =
-      let
-        gpu = "1002:7550-1458:2424-0000:03:00.0"; # RX 9070 XT
-        # OC: the 9070 XT is power-limited, so max power cap + undervolt
-        # gives higher sustained clocks.
-        oc = {
-          fan_control_enabled = false;
-          pmfw_options.zero_rpm = true; # fans stop at idle
-          power_cap = 374.0; # max allowed (stock 330)
-          performance_level = "manual"; # needed to force the power profile
-          power_profile_mode_index = 0; # BOOTUP_DEFAULT
-          # voltage_offset removed 2026-11-11 (Portal 2 artifacts at -30 mV);
-          # "vo 0" is rejected by the kernel (EINVAL), so omit it instead.
-        };
-        stock = {
-          fan_control_enabled = false;
-          power_cap = 330.0;
-          performance_level = "auto";
-        };
-      in
-      {
-        version = 7;
-        daemon = {
-          log_level = "info";
-          admin_group = "wheel";
-          disable_clocks_cleanup = false;
-        };
-        apply_settings_timer = 5;
-        # OC is the default (applied when no profile rule matches).
-        gpus.${gpu} = oc;
-        profiles = {
-          VR = {
-            gpus.${gpu} = oc // {
-              performance_level = "manual"; # needed for the power profile
-              power_profile_mode_index = 4; # VR
-              pmfw_options.zero_rpm = true;
-            };
-            rule = {
-              type = "process";
-              filter.name = ".wivrn-server-wrapped";
-            };
-          };
-          # Fallback to rule out the OC when debugging crashes:
-          # select it in the LACT GUI (disables auto-switching until reverted).
-          Stock.gpus.${gpu} = stock;
-        };
-        auto_switch_profiles = true;
-      };
-  };
-
-  # Split-lock detection slows down (or stutters) games doing split locked
-  # accesses, common under Proton. SteamOS disables it too.
-  boot.kernel.sysctl."kernel.split_lock_mitigate" = 0;
 
   environment.systemPackages = with pkgs; [
     config.services.displayManager.sessionData.desktops
     mangohud
-    gpu-oc # automatic search for the LACT `oc` values below (pkgs/gpu-oc)
+    gpu-oc # automatic search for the LACT `oc` values above (pkgs/gpu-oc)
     winetricks
     protontricks
     wineWow64Packages.full

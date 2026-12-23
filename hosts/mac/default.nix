@@ -1,12 +1,9 @@
 { pkgs, ... }:
 {
   nixpkgs.hostPlatform = "aarch64-darwin";
-  system.stateVersion = 5;
 
   # Determinate Nix manages the installation — disable nix-darwin's management
   nix.enable = false;
-
-  system.primaryUser = "guillaume";
 
   networking.hostName = "macbook";
   networking.computerName = "Guillaume's MacBook Pro";
@@ -22,42 +19,46 @@
     home = "/Users/guillaume";
   };
 
-  # ── macOS system defaults ──────────────────────────────────────────────────
+  system = {
+    stateVersion = 5;
+    primaryUser = "guillaume";
 
-  system.defaults = {
-    spaces.spans-displays = false;
+    # ── macOS system defaults ────────────────────────────────────────────────
+    defaults = {
+      spaces.spans-displays = false;
 
-    dock = {
-      autohide = true;
-      tilesize = 47;
-      orientation = "left";
-      show-recents = false;
-      magnification = false;
+      dock = {
+        autohide = true;
+        tilesize = 47;
+        orientation = "left";
+        show-recents = false;
+        magnification = false;
+      };
+
+      finder = {
+        ShowPathbar = true;
+        ShowStatusBar = true;
+        FXPreferredViewStyle = "Nlsv"; # list view
+        AppleShowAllExtensions = true;
+        NewWindowTarget = "Home";
+      };
+
+      NSGlobalDomain = {
+        AppleInterfaceStyle = "Dark";
+        KeyRepeat = 2;
+        InitialKeyRepeat = 15;
+        ApplePressAndHoldEnabled = false;
+        AppleShowScrollBars = "Automatic";
+      };
+
+      trackpad = {
+        Clicking = false;
+        TrackpadRightClick = true;
+        TrackpadThreeFingerDrag = false;
+      };
+
+      screencapture.location = "~/Desktop";
     };
-
-    finder = {
-      ShowPathbar = true;
-      ShowStatusBar = true;
-      FXPreferredViewStyle = "Nlsv"; # list view
-      AppleShowAllExtensions = true;
-      NewWindowTarget = "Home";
-    };
-
-    NSGlobalDomain = {
-      AppleInterfaceStyle = "Dark";
-      KeyRepeat = 2;
-      InitialKeyRepeat = 15;
-      ApplePressAndHoldEnabled = false;
-      AppleShowScrollBars = "Automatic";
-    };
-
-    trackpad = {
-      Clicking = false;
-      TrackpadRightClick = true;
-      TrackpadThreeFingerDrag = false;
-    };
-
-    screencapture.location = "~/Desktop";
   };
 
   # ── Homebrew ───────────────────────────────────────────────────────────────
