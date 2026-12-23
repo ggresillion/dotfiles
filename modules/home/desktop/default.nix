@@ -8,8 +8,9 @@
 
 # niri + the dux shell (dms), its file manager, search and calendar.
 let
-  # Shared by dms, dux-files and dank-calendar so home.packages gets a single
-  # quickshell; exposes QtWebSockets to its QML import path
+  # Shared by dux-files and dank-calendar so home.packages gets a single
+  # quickshell; exposes QtWebSockets to its QML import path. dms embeds its
+  # own runtime (dux-qt-runtime).
   quickshell = pkgs.quickshell.overrideAttrs (old: {
     buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.qt6.qtwebsockets ];
   });
@@ -51,6 +52,7 @@ in
 
   # Cursor for GTK/X11/Wayland apps; umbriel sets the same in its config.
   home.pointerCursor = {
+    enable = true;
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";
     size = 24;
@@ -92,7 +94,6 @@ in
     systemd.enable = true;
     # khal fails to build on current nixpkgs
     enableCalendarEvents = false;
-    quickshell.package = quickshell;
   };
 
   programs.dux-files = {
