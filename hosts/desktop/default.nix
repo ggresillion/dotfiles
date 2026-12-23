@@ -17,5 +17,6 @@
     ./appimage.nix
     ./services.nix
     ./media.nix
+    ./audio.nix
   ];
 }
