@@ -43,6 +43,21 @@
       "pointer" : {
         "speed" : 1
       }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xc09b",
+          "serialNumber" : "F28061F1",
+          "vendorID" : "0x46d"
+        }
+      },
+      "pointer" : {
+        "acceleration" : 1,
+        "disableAcceleration" : true,
+        "speed" : "unset"
+      }
     }
   ]
 }
