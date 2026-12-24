@@ -930,7 +930,7 @@ return {
             id = "raiseAllFloatingWindows",
         },
         {
-            binding = "Unassigned",
+            binding = "Shift+Command+V",
             id = "toggleFloatingFocus",
         },
         {
@@ -938,7 +938,7 @@ return {
             id = "rescueOffscreenWindows",
         },
         {
-            binding = "Unassigned",
+            binding = "Shift+Command+T",
             id = "toggleFocusedWindowFloating",
         },
         {
@@ -1067,5 +1067,26 @@ return {
     },
     general = {
         ipcEnabled = true,
+    },
+    niri = {
+        fitToVisibleContainerCount = false,
+        visibleContainerCount = 1,
+        keepStripEndsOnScreen = false,
+        singleWindowFit = "container_primary_span",
+        defaultContainerPrimarySpan = 0.5,
+        containerPrimarySpanPresets = {
+            0.25,
+            0.33,
+            0.5,
+            0.66,
+        },
+    },
+    monitorNiriOverrides = {
+        {
+            defaultContainerPrimarySpan = 0.33,
+            id = "DF2431B8-3607-4150-B5FE-453571A5F77D",
+            monitorDisplayUUID = "52C82FE0-2033-4110-89F4-FD9BDE951522",
+            monitorName = "LS49AG95",
+        },
     },
 }
