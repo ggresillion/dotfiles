@@ -156,7 +156,6 @@
       # System utils
       "stats"
       "linearmouse"
-      "karabiner-elements"
 
       # Media
       "vlc"

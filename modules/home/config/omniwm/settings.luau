@@ -942,7 +942,7 @@ return {
             id = "toggleFocusedWindowFloating",
         },
         {
-            binding = "Unassigned",
+            binding = "Command+Q",
             id = "closeFocusedWindow",
         },
         {

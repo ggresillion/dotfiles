@@ -50,9 +50,5 @@
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/modules/home/config/omniwm/settings.luau";
     "omniwm/init.luau".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/modules/home/config/omniwm/init.luau";
-
-    # Karabiner-Elements config, symlinked out of the store so Karabiner can write to it
-    "karabiner/karabiner.json".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/modules/home/config/karabiner/karabiner.json";
   };
 }
