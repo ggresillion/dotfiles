@@ -1,0 +1,22 @@
+--- a/drivers/iommu/apple-dart.c
++++ b/drivers/iommu/apple-dart.c
+@@ -3681,8 +3681,18 @@ static int apple_dart_iova_to_dva(const struct apple_dart_domain *dart_domain,
+ 		 * DMA offset, those addresses fit the table without dropping
+ 		 * any bits.
+ 		 */
++		/*
++		 * T8122's dcpext DART has a DMA window below 1 TiB, while the
++		 * boot loader gives its firmware segments at the 1 TiB alias
++		 * (0x10040000000). A 36-bit table is a three-level walk, which
++		 * ignores bit 40: accept that alias, and no other prefix.
++		 */
+ 		if ((addr & check_mask) != window &&
+-		    (dart_domain->dma_offset || addr > dart_domain->mask))
++		    (dart_domain->dma_offset || addr > dart_domain->mask) &&
++		    !(dart && !dart_domain->dma_offset &&
++		      dart_domain->mask == DMA_BIT_MASK(36) &&
++		      ((addr & check_mask) ^ window) == BIT_ULL(40) &&
++		      of_device_is_compatible(dart->dev->of_node, "apple,t8122-dart")))
+ 			return -ERANGE;
+ 	}
+ 	*dva = addr & dart_domain->mask;

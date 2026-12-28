@@ -7,12 +7,11 @@
 
   boot = {
     # Workaround (see default.nix): built-in HDMI port.
-    # Not working yet (booted 2026-12-28): the patch is applied (dcpext and
-    # the dptx PHY are enabled in the live DT, the PHY binds), but dcpext's
-    # DART 31930c000 fails to probe ("IOVA 0x10040000000 outside 36-bit
-    # table", -ERANGE), so dcpext never binds and no HDMI connector appears.
-    # Same failure without the patch: an upstream DART/loader issue, reported
-    # in https://github.com/aurora-silicon/linux/issues/8938.
+    # With j504-hdmi alone (booted 2026-12-28) the PHY binds, but dcpext's DART
+    # 31930c000 fails to probe ("IOVA 0x10040000000 outside 36-bit table",
+    # -ERANGE), so no HDMI connector appears (aurora-silicon/linux#8938).
+    # j504-dcpext-dart is a candidate fix for that: compile-tested only, not
+    # yet booted.
     # Passed to the Asahi kernel directly: through boot.kernelPatches it would
     # be applied twice (nixos-apple-silicon forwards them and NixOS adds them).
     kernelPackages = lib.mkForce (
@@ -21,6 +20,10 @@
           {
             name = "j504-hdmi";
             patch = ./patches/j504-hdmi.patch;
+          }
+          {
+            name = "j504-dcpext-dart";
+            patch = ./patches/j504-dcpext-dart.patch;
           }
         ];
       }

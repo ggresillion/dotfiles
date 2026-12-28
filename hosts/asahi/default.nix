@@ -15,6 +15,12 @@
 #    (7.3): update every other input with `nix flake update <input>`, not
 #    `nix flake update`, until the apfs pin catches up.
 #
+# configuration.nix, j504-dcpext-dart: lets the external display DART probe
+#    (aurora-silicon/linux#8938), which j504-hdmi needs. Since linux#6868 the
+#    DART driver refuses the dcpext firmware's address, which carries bit 40
+#    above the DART's low DMA window; this accepts that one alias on T8122.
+#    Remove it once #8938 is fixed upstream.
+#
 # configuration.nix, aurora.t8122_pstate_cap=5 (experiment, 2026-11-18):
 #    Aurora caps the M3 GPU at state 2 (618 MHz) of 8 pending power-management
 #    validation; this raises it to the driver's highest admitted state, 5
