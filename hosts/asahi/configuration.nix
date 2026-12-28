@@ -7,6 +7,12 @@
 
   boot = {
     # Workaround (see default.nix): built-in HDMI port.
+    # Not working yet (booted 2026-12-28): the patch is applied (dcpext and
+    # the dptx PHY are enabled in the live DT, the PHY binds), but dcpext's
+    # DART 31930c000 fails to probe ("IOVA 0x10040000000 outside 36-bit
+    # table", -ERANGE), so dcpext never binds and no HDMI connector appears.
+    # Same failure without the patch: an upstream DART/loader issue, reported
+    # in https://github.com/aurora-silicon/linux/issues/8938.
     # Passed to the Asahi kernel directly: through boot.kernelPatches it would
     # be applied twice (nixos-apple-silicon forwards them and NixOS adds them).
     kernelPackages = lib.mkForce (
@@ -27,8 +33,16 @@
     # variables, so limine's secure boot setup from common can't apply.
     # Aurora's module boots through GRUB (removable EFI path).
     loader.limine.enable = lib.mkForce false;
-    # The 476 MB ESP holds every listed generation's kernel and initrd.
-    loader.grub.configurationLimit = 3;
+    # The 476 MB ESP holds every listed generation's kernel and initrd
+    # (~94 MB each: 39 MB kernel + 55 MB initrd), next to GRUB and Aurora's
+    # Stage 2. With 3 generations a switch failed with "aurora-stage2 install:
+    # [Errno 28] No space left on device" (2026-12-28, 14 MB free): the new
+    # generation is copied before the old ones are pruned.
+    # The ESP can't grow in place: btrfs (p5) starts right after it, so it would
+    # mean moving the root partition offline. Lasting fix to investigate: keep
+    # /boot on btrfs (GRUB reads btrfs + zstd) and only GRUB/Stage 2 on the
+    # ESP, if Aurora's Stage 2 installer allows it.
+    loader.grub.configurationLimit = 2;
   };
 
   hardware.xpadneo.enable = lib.mkForce false;
