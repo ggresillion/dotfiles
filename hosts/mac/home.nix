@@ -31,6 +31,19 @@
     '';
   };
 
+  # Start LinearMouse at login
+  launchd.agents.linearmouse = {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        "/usr/bin/open"
+        "-a"
+        "LinearMouse"
+      ];
+      RunAtLoad = true;
+    };
+  };
+
   # OmniWM (window manager) config, symlinked out of the store so OmniWM can write to it
   xdg.configFile."omniwm/settings.luau".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/modules/home/config/omniwm/settings.luau";
