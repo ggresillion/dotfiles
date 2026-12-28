@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 {
   networking.hostName = "guillaume-asahi";
@@ -6,6 +6,20 @@
   hardware.asahi.enable = true;
 
   boot = {
+    # Workaround (see default.nix): built-in HDMI port.
+    # Passed to the Asahi kernel directly: through boot.kernelPatches it would
+    # be applied twice (nixos-apple-silicon forwards them and NixOS adds them).
+    kernelPackages = lib.mkForce (
+      config.hardware.asahi.pkgs.linux-asahi.override {
+        _kernelPatches = config.boot.kernelPatches ++ [
+          {
+            name = "j504-hdmi";
+            patch = ./patches/j504-hdmi.patch;
+          }
+        ];
+      }
+    );
+
     # Workaround (see default.nix): GPU up to performance state 5.
     kernelParams = [ "aurora.t8122_pstate_cap=5" ];
 

@@ -1,7 +1,14 @@
 # 14" M3 MacBook Pro (J504) on nixos-aurora.
 #
-# Temporary workaround, to remove once its fix is upstream (status as of
-# 2026-12-21):
+# Temporary workarounds, each to remove once its fix is upstream (status as of
+# 2026-12-28):
+#
+# configuration.nix, j504-hdmi: the built-in HDMI port. The pinned kernel
+#    neither describes it nor drives its PHY (aurora-silicon/linux#7870).
+#    Wiring from omacom/linux-aurora#571, tested there on firmware 14.7. The
+#    kernel is built from source while this is set. linux#8593 only prepares
+#    the PHY and leaves it disabled, but makes this patch fail to apply:
+#    rebase it then, and remove it once upstream enables the port.
 #
 # configuration.nix, aurora.t8122_pstate_cap=5 (experiment, 2026-11-18):
 #    Aurora caps the M3 GPU at state 2 (618 MHz) of 8 pending power-management
@@ -24,7 +31,7 @@
 # The J504 swap-timestamp patch is gone: aurora-silicon/linux#4410 is in the
 # pinned kernel.
 #
-# After removing it, check that aura still boots: a broken aura is recovered
+# After removing one, check that aura still boots: a broken aura is recovered
 # from macOS by restoring m1n1/boot.bin.old on the ESP.
 { config, inputs, ... }:
 
