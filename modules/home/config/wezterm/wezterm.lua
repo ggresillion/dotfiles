@@ -30,6 +30,8 @@ end
 
 local config = {
 	enable_wayland = true,
+	-- Enables `clip copy` / `clip paste` in Nushell
+	set_environment_variables = { NU_EXPERIMENTAL_OPTIONS = "native-clip" },
 	font = wezterm.font("JetBrains Mono"),
 	font_size = 15,
 	window_padding = {
@@ -47,6 +49,9 @@ local config = {
 		{ key = "q", mods = "CMD",       action = wezterm.action.CloseCurrentTab({ confirm = false }) },
 		{ key = "w", mods = "CMD|SHIFT", action = wezterm.action.CloseCurrentTab({ confirm = false }) },
 		{ key = "Enter", mods = "ALT",   action = wezterm.action.DisableDefaultAssignment },
+		-- Copy mode and quick select, swapped from their defaults
+		{ key = "phys:Space", mods = "CTRL|SHIFT", action = wezterm.action.ActivateCopyMode },
+		{ key = "x", mods = "CTRL|SHIFT", action = wezterm.action.QuickSelect },
 	},
 	max_fps = 240,
 }

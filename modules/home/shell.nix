@@ -20,9 +20,9 @@
     # Hides "Last login" and "You have mail" in terminals that start through login(1)
     file.".hushlogin" = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin { text = ""; };
 
-    # New Rio window without a cold process spawn, bound to Cmd+T in OmniWM
-    file."scripts/open-rio-window.sh" = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
-      source = ./config/rio/open-rio-window.sh;
+    # New WezTerm window without a cold process spawn, bound to Cmd+T in OmniWM
+    file."scripts/open-wezterm-window.sh" = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+      source = ./config/wezterm/open-wezterm-window.sh;
       executable = true;
       force = true;
     };

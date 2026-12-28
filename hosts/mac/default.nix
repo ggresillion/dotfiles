@@ -144,7 +144,7 @@
       "neovim-nightly"
 
       # Terminal
-      "wezterm"
+      "wezterm@nightly"
       "rio"
 
       # Productivity
