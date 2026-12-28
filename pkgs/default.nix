@@ -9,4 +9,6 @@ final: _prev: {
   gpu-oc = final.callPackage ./gpu-oc { };
   # Keychron K2 HE firmware with Keychron RGB (OpenRGB); `k2he-flash` flashes it.
   k2he-flash = final.callPackage ./keychron-k2-he-firmware { };
+  # PoE2 price-check overlay (AppImage).
+  exiled-exchange-2 = final.callPackage ./exiled-exchange-2 { };
 }

@@ -129,6 +129,7 @@
           deezer-tui
           deezer-downloader
           xrizer-git
+          exiled-exchange-2
           ;
       };
 

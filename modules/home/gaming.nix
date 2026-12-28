@@ -17,5 +17,7 @@
     xdotool
     xwininfo
     yad
+    # PoE2 price checker (Ctrl+D)
+    exiled-exchange-2
   ];
 }
