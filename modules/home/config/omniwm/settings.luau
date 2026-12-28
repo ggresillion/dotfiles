@@ -1056,7 +1056,7 @@ return {
         enabled = true,
     },
     gaps = {
-        size = 4,
+        size = 2,
         fullscreenUsesOuterGaps = false,
     },
     workspaceBar = {
@@ -1064,9 +1064,12 @@ return {
     },
     borders = {
         width = 2,
+        aboveWindows = true,
     },
     general = {
         ipcEnabled = true,
+        animationsEnabled = true,
+        animationSpeed = 1,
     },
     niri = {
         fitToVisibleContainerCount = false,
@@ -1083,7 +1086,7 @@ return {
     },
     monitorNiriOverrides = {
         {
-            defaultContainerPrimarySpan = 0.33,
+            defaultContainerPrimarySpan = 0.25,
             id = "DF2431B8-3607-4150-B5FE-453571A5F77D",
             monitorDisplayUUID = "52C82FE0-2033-4110-89F4-FD9BDE951522",
             monitorName = "LS49AG95",
