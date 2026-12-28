@@ -1,4 +1,6 @@
 confirm-before-quit = false
+# Enables `clip copy` / `clip paste` in Nushell
+env-vars = ["NU_EXPERIMENTAL_OPTIONS=native-clip"]
 # Rio reserves 26pt at the top for the macOS title bar, -22 leaves 4pt
 margin = [-22, 4, 4, 4]
 

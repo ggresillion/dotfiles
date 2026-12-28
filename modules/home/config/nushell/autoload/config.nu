@@ -9,3 +9,6 @@ $env.config.cursor_shape = {
   emacs: line
 }
 $env.config.history.file_format = "sqlite"
+# Current vi mode in the prompt. Visual mode shares the normal indicator
+$env.PROMPT_INDICATOR_VI_INSERT = $"(ansi green_bold)❯(ansi reset) "
+$env.PROMPT_INDICATOR_VI_NORMAL = $"(ansi purple_bold)❮(ansi reset) "
