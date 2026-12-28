@@ -1,7 +1,21 @@
 bind --mode=ex <C-n> ex.next_completion
 bind --mode=ex <C-p> ex.prev_completion
+bind --mode=ex <C-y> ex.accept_line
+bind --mode=ex <C-e> ex.hide_and_clear
 
 bind / fillcmdline find
 bind ? fillcmdline find --reverse
 bind n findnext --search-from-view
 bind N findnext --search-from-view --reverse
+
+" Zen folders: paths as tab names in :tab, and the moves below
+jsb -r zen-paths.js
+
+" Vertical tabs: J / K go down / up within the current folder (gt / gT walk
+" through every tab), H goes up to the parent folder, L enters the next one.
+" History stays on <C-o> / <C-i>.
+bind J jsb tri.zen.go("next")
+bind K jsb tri.zen.go("prev")
+bind H jsb tri.zen.go("parent")
+bind L jsb tri.zen.go("nextFolder")
+bind [f jsb tri.zen.go("prevFolder")

@@ -169,5 +169,7 @@
     };
 
     "tridactyl/tridactylrc".source = ./config/tridactyl/tridactylrc;
+    "tridactyl/zen-paths.js".source = ./config/tridactyl/zen-paths.js;
+    "tridactyl/zen-paths.py".source = ./config/tridactyl/zen-paths.py;
   };
 }
