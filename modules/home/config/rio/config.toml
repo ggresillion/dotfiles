@@ -1,0 +1,32 @@
+confirm-before-quit = false
+# Rio reserves 26pt at the top for the macOS title bar, -22 leaves 4pt
+margin = [-22, 4, 4, 4]
+
+# Follows the macOS light/dark appearance
+[adaptive-theme]
+light = "catppuccin-latte"
+dark = "catppuccin-mocha"
+
+[fonts]
+family = "JetBrainsMono Nerd Font"
+size = 15
+
+[window]
+opacity = 0.6
+blur = true
+decorations = "Buttonless"
+
+[navigation]
+# No tab bar. This also drops the default tab shortcuts, restored below
+mode = "Plain"
+
+[bindings]
+keys = [
+  { key = "space", with = "control | shift", action = "ToggleVIMode" },
+  { key = "t", with = "super", action = "CreateTab" },
+  { key = "tab", with = "control", action = "SelectNextTab" },
+  { key = "tab", with = "control | shift", action = "SelectPrevTab" },
+  { key = "w", with = "super", action = "CloseSplitOrTab" },
+  { key = "q", with = "super", action = "CloseTab" },
+  { key = "w", with = "super | shift", action = "CloseTab" },
+]

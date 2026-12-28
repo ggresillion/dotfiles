@@ -17,9 +17,12 @@
         inputs.nixwrap.packages.${pkgs.stdenv.hostPlatform.system}.wrap
       ];
 
-    # Raycast script command — new WezTerm window without a cold process spawn
-    file."scripts/open-wezterm-window.sh" = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
-      source = ./config/raycast/open-wezterm-window.sh;
+    # Hides "Last login" and "You have mail" in terminals that start through login(1)
+    file.".hushlogin" = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin { text = ""; };
+
+    # New Rio window without a cold process spawn, bound to Cmd+T in OmniWM
+    file."scripts/open-rio-window.sh" = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+      source = ./config/rio/open-rio-window.sh;
       executable = true;
       force = true;
     };
@@ -155,6 +158,14 @@
     "wezterm/wezterm.lua" = {
       source = ./config/wezterm/wezterm.lua;
       force = true;
+    };
+
+    # Rio — package managed by homebrew, darwin only
+    "rio/config.toml" = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+      source = ./config/rio/config.toml;
+    };
+    "rio/themes" = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+      source = ./config/rio/themes;
     };
 
     "tridactyl/tridactylrc".source = ./config/tridactyl/tridactylrc;

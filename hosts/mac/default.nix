@@ -145,6 +145,7 @@
 
       # Terminal
       "wezterm"
+      "rio"
 
       # Productivity
       "raycast"
