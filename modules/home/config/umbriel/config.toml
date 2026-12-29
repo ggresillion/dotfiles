@@ -49,6 +49,23 @@ sdr_white = 250
 [output.DP-1.layout.scrolling]
 default_extent_fraction = 0.33333
 
+# asahi: same 32:9 monitor on the built-in HDMI port. Its EDID prefers
+# 3840x2160, which the panel then stretches: ask for its native mode.
+[output.HDMI-A-1]
+mode = "5120x1440@144"
+# No VRR: the driver reports it (vrr_capable = 1) and accepts it, but the
+# monitor then goes black, even after replugging (tested 2026-12-29).
+# HDR works (2026-12-29): BT.2020, 10-bit, at 5120x1440@144.
+hdr = "on"
+sdr_white = 250
+
+[output.HDMI-A-1.layout.scrolling]
+default_extent_fraction = 0.33333
+
+# asahi: built-in 14" Retina panel (3024x1964), unreadable at scale 1.
+[output.eDP-1]
+scale = 2
+
 # ==============================================================================
 # Layout and appearance (niri: layout.kdl + dms/layout.kdl)
 
