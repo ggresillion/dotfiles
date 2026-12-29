@@ -48,6 +48,14 @@
     loader.grub.configurationLimit = 2;
   };
 
+  # Kernel ccache: Aurora's kernel.nix compiles through ccache when
+  # /var/cache/aurora-ccache is visible in the sandbox and writable (as in its
+  # CI), so a patched kernel rebuild only recompiles the changed C files.
+  # Sandbox paths aren't part of the derivation: the kernel stays the same.
+  # Rust code (rustc) isn't cached; linking and modules still run each time.
+  nix.settings.extra-sandbox-paths = [ "/var/cache/aurora-ccache?" ];
+  systemd.tmpfiles.rules = [ "d /var/cache/aurora-ccache 1777 root root -" ];
+
   hardware.xpadneo.enable = lib.mkForce false;
 
   zramSwap.enable = true;
