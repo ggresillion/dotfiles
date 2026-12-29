@@ -10,8 +10,8 @@
     # With j504-hdmi alone (booted 2026-12-28) the PHY binds, but dcpext's DART
     # 31930c000 fails to probe ("IOVA 0x10040000000 outside 36-bit table",
     # -ERANGE), so no HDMI connector appears (aurora-silicon/linux#8938).
-    # j504-dcpext-dart is a candidate fix for that: compile-tested only, not
-    # yet booted.
+    # j504-dcpext-dart fixes that: with both patches (booted 2026-12-29) the
+    # HDMI port works, at 5120x1440@144 with HDR (no VRR).
     # Passed to the Asahi kernel directly: through boot.kernelPatches it would
     # be applied twice (nixos-apple-silicon forwards them and NixOS adds them).
     kernelPackages = lib.mkForce (

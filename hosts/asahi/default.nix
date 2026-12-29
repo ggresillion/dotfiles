@@ -1,7 +1,7 @@
 # 14" M3 MacBook Pro (J504) on nixos-aurora.
 #
 # Temporary workarounds, each to remove once its fix is upstream (status as of
-# 2026-12-28):
+# 2026-12-29):
 #
 # configuration.nix, j504-hdmi: the built-in HDMI port. The pinned kernel
 #    neither describes it nor drives its PHY (aurora-silicon/linux#7870).
@@ -19,6 +19,7 @@
 #    (aurora-silicon/linux#8938), which j504-hdmi needs. Since linux#6868 the
 #    DART driver refuses the dcpext firmware's address, which carries bit 40
 #    above the DART's low DMA window; this accepts that one alias on T8122.
+#    Booted 2026-12-29: with it the HDMI port works.
 #    Remove it once #8938 is fixed upstream.
 #
 # configuration.nix, aurora.t8122_pstate_cap=5 (experiment, 2026-11-18):
