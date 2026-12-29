@@ -95,7 +95,23 @@
         {
           "id": "battery",
           "enabled": true,
-          "batteryDirection": "vertical"
+          "batteryDirection": "vertical",
+          "batteryDevices": [
+            {
+              "id": "system",
+              "on": true,
+              "lowOnly": false
+            },
+            {
+              "id": "5:Logitech PRO X 2:0",
+              "on": false,
+              "icon": true,
+              "percent": true,
+              "lowOnly": false,
+              "name": "Logitech PRO X 2",
+              "iconName": "mouse"
+            }
+          ]
         },
         {
           "enabled": true,
